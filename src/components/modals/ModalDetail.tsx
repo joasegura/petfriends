@@ -1,6 +1,6 @@
 "use client";
 
-import type { MedicalRecord } from "@/types";
+import type { MedicalRecord, RecordType } from "@/types";
 import { TYPE_META } from "@/lib/constants";
 import { IRow } from "@/components/ui";
 
@@ -14,14 +14,15 @@ interface Props {
 export default function ModalDetail({ entry, onClose }: Props) {
   const m = TYPE_META[entry.type];
 
-  const extras: [string, string | undefined][] = {
+  const extrasByType: Record<RecordType, [string, string | undefined][]> = {
     vacuna:     [["Vacuna", entry.vaccine], ["Lote", entry.batch], ["Próx. refuerzo", entry.next]],
     medicacion: [["Medicamento", entry.drug], ["Dosis", entry.dose], ["Duración", entry.duration]],
     cirugia:    [["Anestesia", entry.anesthesia], ["Duración", entry.duration]],
     desparasit: [["Producto", entry.product], ["Próxima", entry.next]],
     consulta:   [["Peso", entry.weight], ["Próx. control", entry.next]],
     analisis:   [],
-  }[entry.type] ?? [];
+  };
+  const extras = extrasByType[entry.type];
 
   return (
     <div className="overlay" onClick={onClose}>
